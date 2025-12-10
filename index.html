@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Real Estate Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* Common styles */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* LOGIN PAGE STYLES */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgb(8, 8, 8);
+            background-position: center;
+            background-size: cover;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .menu-bar {
+            display: flex;
+            gap: 80px;
+            list-style: none;
+        }
+
+        .menu-bar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .menu-bar a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: goldenrod;
+            transition: width 0.3s;
+        }
+
+        .menu-bar a:hover::after {
+            width: 100%;
+        }
+
+        .text {
+            min-height: 100vh;
+            display: flex;
+            align-items: left;
+            justify-content: space-between;
+            padding: 180px 40px 60px;
+            gap: 60px;
+        }
+
+        .text-box {
+            flex: 1;
+            max-width: 650px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .text-box h1 {
+            font-size: 52px;
+            font-family: "playfair display";
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: white;
+            text-align: right;
+            padding-top: 9%;
+            padding-right: 10%;
+        }
+
+        .text-box h1 .highlight {
+            display: block;
+            font-family: "playfair display", Georgia;
+            font-size: 72px;
+            background: goldenrod;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-card {
+            flex: 0 0 400px;
+            background: transparent;
+            border-radius: 18px;
+            height: 500px;
+            padding: 40px;
+            animation: slideInRight 1s ease-out;
+            margin-top: -60px;
+            margin-left: -40px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-title {
+            background: transparent;
+            color: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .detail {
+            margin-bottom: 25px;
+        }
+
+        .detail input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .detail input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .login-btn, .register-btn, .appoint-btn {
+            width: 50%;
+            padding: 12px;
+            display: block;
+            background: goldenrod;
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 20px auto 0 auto;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .login-btn:hover, .register-btn:hover, .appoint-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(218, 165, 32, 0.4);
+        }
+
+        .signup-text {
+            text-align: center;
+            color: #b8c5d6;
+            margin-top: 25px;
+        }
+
+        .signup-text a {
+            color: goldenrod;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* PROPERTY LISTING PAGE STYLES */
+        .property-page {
+            background: #e9e9e9;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: #222;
+            padding: 20px 40px;
+            color: #fff;
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .appoint-btn {
+            width: auto;
+            padding: 12px 30px;
+            margin: 0;
+            background: goldenrod;
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .card-row {
+            display: flex;
+            gap: 120px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #fff;
+            width: 230px;
+            border-radius: 10px;
+            padding-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            object-fit: cover;
+            background: #ddd;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin: 10px;
+            color: #4caf50;
+        }
+
+        .price {
+            margin: 0 10px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .btn {
+            margin: 12px 10px;
+            background: #4caf50;
+            padding: 10px;
+            text-align: center;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+         .about{
+        margin:50px 0;
+        background:#fffefe;
+          color: #222;
+        padding:30px;
+        border-radius:10px;
+        box-shadow:0 3px 10px rgba(0,0,0,0.2);
+    }
+
+        .footer {
+            background: #2a2a2a;
+            padding: 40px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer div {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer h4 {
+            margin-bottom: 10px;
+        }
+
+        .newsletter input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .newsletter button {
+            width: 100%;
+            padding: 10px;
+            background: #4caf50;
+            border: none;
+            color: #fff;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* REGISTRATION PAGE STYLES */
+        .registration-card {
+            max-width: 500px;
+            margin: 100px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .registration-card h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .registration-card .detail {
+            margin-bottom: 20px;
+        }
+
+        .registration-card .detail label {
+            display: block;
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .registration-card .detail input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            color: #333;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .registration-card .detail input:focus {
+            border-color: goldenrod;
+            background: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: goldenrod;
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(218, 165, 32, 0.4);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: goldenrod;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: LOGIN PAGE -->
+    <div id="loginPage" class="page active">
+        <div class="background"> <img src="estate.jpg" style="width: 900px;height: 700px;border-radius: 40px;padding: 20px;">
+ </div>
+
+        <nav>
+            <ul class="menu-bar">
+                <li><a>HOME</a></li>
+                <li><a>ABOUT</a></li>
+                <li><a>SERVICE</a></li>
+                <li><a>DESIGN</a></li>
+                <li><a>CONTACT</a></li>
+                <li><a>INFO</a></li>
+            </ul>
+            <div class="logo">
+                <img src="home.jpg" style="height: 100px;width: 100px;">
+            </div>
+        </nav>
+
+        <section class="text">
+            <div class="text-box">
+                <h1>
+                    GET YOUR
+                    <span class="highlight">DREAM</span>
+                    HOME
+                </h1>
+            </div>
+
+            <div class="login-card">
+                <div class="login-header">
+                    <p style="font-size: 40px; font-family: Impact, Haettenschweiler, sans-serif; color: goldenrod;">RE@L ESTATE</p>
+                    <div class="login-title">Login to your account</div>
+                </div>
+                <form id="loginForm" onsubmit="return validateLogin(event)">
+                    <div class="detail">
+                        <p style="font-size: 20px; color: gray;">Email</p><br>
+                        <input type="email" id="loginEmail" placeholder="Enter Email Here" required>
+                        <p class="error-message" id="emailError">Please enter a valid email address</p>
+                    </div>
+                    <div class="detail">
+                        <p style="font-size: 20px; color: gray;">Password</p><br>
+                        <input type="password" id="loginPassword" placeholder="Enter Password Here" required>
+                        <p class="error-message" id="passwordError">Password is required</p>
+                    </div>
+                    <button type="submit" class="login-btn">Login</button>
+                </form>
+                <div class="signup-text">
+                    Don't have an account?<br>
+                    <a onclick="showPage('registerPage')">Sign up</a> here
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 2: PROPERTY LISTING PAGE -->
+    <div id="propertyPage" class="page property-page">
+        <div class="topbar">
+            <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="home.jpg" alt="logo" style="width: 40px;height: 40px;">
+
+            </div>
+            <button class="appoint-btn" onclick="showPage('registerPage')">Appoint Now</button>
+        </div>
+
+        <div class="container">
+            <h2>Featured Properties</h2>
+            <br>
+
+            <div class="card-row">
+                <div class="card">
+                    <img src="house2.jpg">
+                    <h3>Royal Inn</h3>
+                    <p class="price">Price: $256,900</p>
+                    <div class="btn">View Details</div>
+                </div>
+
+                <div class="card">
+                    <img src="house3.jpg">
+                    <h3>Royal Inn</h3>
+                    <p class="price">Price: $314,900</p>
+                    <div class="btn">View Details</div>
+                </div>
+
+                <div class="card">
+                    <img src="house 1.jpg">
+                    <h3>Royal Inn</h3>
+                    <p class="price">Price: $294,900</p>
+                    <div class="btn">View Details</div>
+                </div>
+
+                <div class="card">
+                    <img src="house4.jpg">
+                    <h3>Royal Inn</h3>
+                    <p class="price">Price: $274,900</p>
+                    <div class="btn">View Details</div>
+                </div>
+            </div>
+            <div class="about">
+                <h2>About Us</h2>
+                <p>
+                    We offer the best luxury home listings with modern architecture
+                    and peaceful locations. Explore our wide range of premium
+                    residential homes designed for comfort and elegance.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>
+                <h4>Information</h4>
+                <p>Home</p>
+                <p>Agents</p>
+                <p>Blog</p>
+                <p>Contact</p>
+            </div>
+
+            <div class="newsletter">
+                <h4>Newsletter</h4>
+                <input type="email" placeholder="Enter Email">
+                <button>Notify Me</button>
+            </div>
+
+            <div>
+                <h4>Follow Us</h4>
+                <p>Facebook</p>
+                <p>Instagram</p>
+                <p>LinkedIn</p>
+            </div>
+
+            <div>
+                <h4>Contact Us</h4>
+                <p>Brozone RealEstate Inc.</p>
+                <p>New Main Street</p>
+                <p>info@brozone.com</p>
+                <p>+123 456 7890</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: REGISTRATION PAGE -->
+    <div id="registerPage" class="page">
+        <div class="background"></div>
+        
+        <div class="registration-card">
+            <h2 style="color: goldenrod; font-size: 36px;">Create Account</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Join us to find your dream home</p>
+            
+            <form onsubmit="event.preventDefault(); alert('Registration Successful!'); showPage('loginPage');">
+                <div class="detail">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="detail">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="detail">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="Enter your phone number" required>
+                </div>
+                
+                <div class="detail">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create a password" required>
+                </div>
+                
+                <div class="detail">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="Confirm your password" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+            
+            <div class="back-link" style="color: #222;">
+                Already have an account? <a onclick="showPage('loginPage')">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function validateLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            
+            // Reset error messages
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+            
+            let isValid = true;
+            
+            // Validate email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailPattern.test(email)) {
+                emailError.style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!password || password.trim() === '') {
+                passwordError.style.display = 'block';
+                isValid = false;
+            }
+            
+            // If valid, go to next page
+            if (isValid) {
+                showPage('propertyPage');
+            }
+            
+            return false;
+        }
+    </script>
+
+</body>
+</html>
